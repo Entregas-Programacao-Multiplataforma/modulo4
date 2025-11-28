@@ -1,0 +1,16 @@
+spring:
+  cloud:
+    function:
+      definition: orderConsumer
+    stream:
+      bindings:
+        orderConsumer-in-0:
+          destination: pedido.criado
+          content-type: application/json
+          group: ${KAFKA_CONSUMER_GROUP}
+      kafka:
+        binder:
+          brokers: ${KAFKA_BROKERS}
+          auto-create-topics: true
+          consumer-properties:
+            auto.offset.reset: earliest
